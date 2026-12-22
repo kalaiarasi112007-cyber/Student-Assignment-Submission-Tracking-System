@@ -1,0 +1,87 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Student Details</h1>
+        <p>Manage and view all registered students</p>
+    </div>
+
+    <h2 class="section-title">
+        Total Students: {{ students|length }}
+    </h2>
+
+    <div class="card">
+        <form method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search student name or email..."
+                value="{{ search_query }}"
+            >
+            <button type="submit" class="btn">Search</button>
+            <a href="{% url 'admin_student_details' %}" class="btn">Clear</a>
+        </form>
+    </div>
+
+    {% for student in students %}
+
+        <div class="card">
+
+            <h3>{{ student.full_name }}</h3>
+
+            <p><strong>Email:</strong> {{ student.email }}</p>
+
+            <p><strong>Role:</strong> Student</p>
+
+            <p>
+                <strong>Account Status:</strong>
+
+                {% if student.is_active %}
+                    <span style="color:green;">Active</span>
+                {% else %}
+                    <span style="color:red;">Inactive</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'admin_student_history' student.id %}" class="btn">
+    View Assignment History
+</a>
+
+            <p>
+                <strong>Last Login:</strong>
+                {{ student.last_login|default:"Not logged in" }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">No students found.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'admin_user_management' %}" class="btn">
+        Back to User Management
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

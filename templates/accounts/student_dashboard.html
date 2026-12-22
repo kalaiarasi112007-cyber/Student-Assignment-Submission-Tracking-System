@@ -1,0 +1,909 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Assignment Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #172033;
+        }
+
+        .dashboard {
+            width: 94%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 0;
+        }
+
+        /* HEADER */
+
+        .top-header {
+            background: white;
+            padding: 25px 28px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .welcome-tag {
+            color: #5135f5;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .top-header h1 {
+            font-size: 27px;
+            margin-bottom: 6px;
+        }
+
+        .top-header p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .profile-box {
+            background: #f1efff;
+            padding: 11px 15px;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .profile-box h3 {
+            font-size: 14px;
+        }
+
+        .profile-box p {
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 9px;
+            background: #5135f5;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #4026d9;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #5135f5;
+            border: 1px solid #d9d4ff;
+        }
+
+        .logout-btn {
+            background: #fff0f0;
+            color: #dc3545;
+            border: 1px solid #ffd4d4;
+        }
+
+        .logout-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .messages p {
+            padding: 12px 16px;
+            background: #e9f9ef;
+            color: #167342;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading p {
+            color: #8792a5;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .view-all {
+            color: #5135f5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* STAT CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 19px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            min-height: 125px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-top p {
+            color: #718096;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+            background: #f0edff;
+            color: #5135f5;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin-top: 12px;
+        }
+
+        .stat-card small {
+            color: #94a0b1;
+            font-size: 11px;
+        }
+
+        .stat-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+
+        .stat-link:hover .stat-card {
+            border-color: #a99cff;
+            transform: translateY(-2px);
+        }
+
+        /* PROGRESS */
+
+        .progress-card {
+            background: white;
+            padding: 19px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            margin-top: 15px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-heading h3 {
+            font-size: 14px;
+        }
+
+        .progress-heading span {
+            color: #5135f5;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e9eaf1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5135f5, #8875ff);
+            border-radius: 20px;
+        }
+
+        /* ASSIGNMENTS */
+
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .assignment-card {
+            background: white;
+            padding: 19px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+        }
+
+        .assignment-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+            color: #292044;
+        }
+
+        .assignment-description {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .detail-row {
+            padding: 10px;
+            background: #f8f9fc;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            background: #e9f9ef;
+            color: #167342;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .expired {
+            color: #dc2626;
+            font-weight: 700;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        /* NOTIFICATIONS */
+
+        .notification-card {
+            background: white;
+            padding: 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+        }
+
+        .notification {
+            padding: 14px;
+            margin-bottom: 10px;
+            background: #f8f9fc;
+            border-left: 4px solid #5135f5;
+            border-radius: 8px;
+        }
+
+        .notification:last-child {
+            margin-bottom: 0;
+        }
+
+        .notification.unread {
+            background: #f1efff;
+            border-left-color: #5135f5;
+        }
+
+        .notification a {
+            color: #5135f5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .notification p {
+            font-size: 13px;
+        }
+
+        .notification small {
+            display: block;
+            color: #94a0b1;
+            margin-top: 7px;
+            font-size: 11px;
+        }
+
+        .new {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            margin-left: 6px;
+            font-weight: bold;
+        }
+
+        .read {
+            display: inline-block;
+            color: #64748b;
+            font-size: 10px;
+            margin-left: 6px;
+        }
+
+        /* QUICK LINKS */
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .quick-card {
+            background: white;
+            padding: 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #292044;
+            transition: 0.2s;
+        }
+
+        .quick-card:hover {
+            border-color: #a99cff;
+            transform: translateY(-2px);
+        }
+
+        .quick-card h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .quick-card p {
+            color: #8792a5;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* SUBMISSION HISTORY */
+
+        .submission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .submission-card {
+            background: white;
+            padding: 17px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+
+        .submission-card h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .submission-detail {
+            padding: 9px;
+            background: #f8f9fc;
+            border-radius: 7px;
+            margin-bottom: 7px;
+            font-size: 11px;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .file-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: #5135f5;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* EMPTY */
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 28px 15px;
+            text-align: center;
+            color: #8792a5;
+            grid-column: 1 / -1;
+            font-size: 13px;
+        }
+
+        .empty-state h3 {
+            color: #334155;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            color: #94a0b1;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .assignment-grid,
+            .submission-grid,
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-header h1 {
+                font-size: 22px;
+            }
+
+            .dashboard {
+                width: 92%;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <div class="top-header">
+
+        <div>
+            <div class="welcome-tag">STUDENT PORTAL</div>
+
+            <h1>Welcome back, {{ request.user.full_name }}! 👋</h1>
+
+            <p>Here's your academic overview.</p>
+        </div>
+
+        <div class="header-actions">
+
+            <div class="profile-box">
+                <h3>{{ request.user.full_name }}</h3>
+                <p>{{ request.user.email }}</p>
+            </div>
+
+            <a href="{% url 'edit_profile' %}" class="btn btn-outline">
+                Edit Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn logout-btn">
+                Logout
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- OVERVIEW CARDS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Academic Overview</h2>
+                <p>Your academic activity at a glance.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Assignments</p>
+                    <div class="stat-icon">📚</div>
+                </div>
+                <h2>{{ total_assignments }}</h2>
+                <small>Available</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Submitted</p>
+                    <div class="stat-icon">📤</div>
+                </div>
+                <h2>{{ submitted_count }}</h2>
+                <small>Completed</small>
+            </div>
+
+            <a href="{% url 'student_notifications' %}" class="stat-link">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Notifications</p>
+                        <div class="stat-icon">🔔</div>
+                    </div>
+                    <h2>{{ unread_count }}</h2>
+                    <small>Unread</small>
+                </div>
+            </a>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Progress</p>
+                    <div class="stat-icon">📈</div>
+                </div>
+                <h2>{{ progress_percent }}%</h2>
+                <small>Overall</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT ASSIGNMENTS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recent Assignments</h2>
+                <p>Your latest assignment updates.</p>
+            </div>
+        </div>
+
+        <div class="assignment-grid">
+
+            {% for assignment in recent_assignments %}
+
+                <div class="assignment-card">
+
+                    <h3>{{ assignment.title }}</h3>
+
+                    <p class="assignment-description">
+                        {{ assignment.description|truncatewords:20 }}
+                    </p>
+
+                    <div class="detail-row">
+                        <strong>Faculty:</strong>
+                        {{ assignment.faculty.full_name }}
+                    </div>
+
+                    <div class="detail-row">
+                        <strong>Deadline:</strong>
+                        {{ assignment.deadline }}
+                    </div>
+
+                    {% if assignment.id in submitted_assignment_ids %}
+
+                        <span class="status">
+                            ✓ Submitted
+                        </span>
+
+                    {% elif assignment.deadline < now %}
+
+                        <p class="expired">Deadline Expired</p>
+
+                    {% else %}
+
+                        <a href="{% url 'submit_assignment' assignment.id %}"
+                           class="btn">
+                            Submit Assignment →
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No Assignments Yet</h3>
+                    <p>New assignments will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Notifications</h2>
+                <p>Your latest 3 notifications.</p>
+            </div>
+
+            <a href="{% url 'student_notifications' %}" class="view-all">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="notification-card">
+
+            {% for notification in notifications %}
+
+                <div class="notification {% if not notification.is_read %}unread{% endif %}">
+
+                    <a href="{% url 'open_notification' notification.id %}">
+                        {{ notification.message }}
+                    </a>
+
+                    {% if not notification.is_read %}
+                        <span class="new">NEW</span>
+                    {% else %}
+                        <span class="read">Read</span>
+                    {% endif %}
+
+                    <small>
+                        {{ notification.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No Notifications</h3>
+                    <p>No notifications available at the moment.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS BAR -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Overall Progress</h2>
+                <p>Track your assignment completion.</p>
+            </div>
+        </div>
+
+        <div class="progress-card">
+
+            <div class="progress-heading">
+                <h3>Assignment Completion</h3>
+                <span>{{ progress_percent }}%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width:{{ progress_percent }}%;">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Quick Access</h2>
+                <p>Access your academic records and reports.</p>
+            </div>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="{% url 'student_marks_report' %}" class="quick-card">
+                <h3>📄 Marks Report</h3>
+                <p>Download your marks and faculty feedback as PDF.</p>
+            </a>
+
+            <a href="{% url 'student_email_history' %}" class="quick-card">
+                <h3>📧 Email History</h3>
+                <p>View your assignment email notification history.</p>
+            </a>
+
+            <a href="{% url 'edit_profile' %}" class="quick-card">
+                <h3>👤 My Profile</h3>
+                <p>Update your name and email information.</p>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBMISSION HISTORY -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recent Submission History</h2>
+                <p>Your latest submitted assignments.</p>
+            </div>
+        </div>
+
+        <div class="submission-grid">
+
+            {% for submission in submissions %}
+
+                {% if forloop.counter <= 2 %}
+
+                    <div class="submission-card">
+
+                        <h3>{{ submission.assignment.title }}</h3>
+
+                        <div class="submission-detail">
+                            <strong>Submitted:</strong>
+                            {{ submission.submitted_at|date:"d M Y, h:i A" }}
+                        </div>
+
+                        <div class="submission-detail">
+                            <strong>Status:</strong>
+                            {{ submission.status }}
+                        </div>
+
+                        <div class="submission-detail">
+                            <strong>Marks:</strong>
+
+                            {% if submission.marks != None %}
+                                {{ submission.marks }}/100
+                            {% else %}
+                                Not Evaluated
+                            {% endif %}
+                        </div>
+
+                        <div class="submission-detail">
+                            <strong>Feedback:</strong>
+                            {{ submission.feedback|default:"No feedback yet" }}
+                        </div>
+
+                        <a href="{{ submission.submitted_file.url }}"
+                           target="_blank"
+                           class="file-link">
+                            View Submitted File →
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No Submissions Yet</h3>
+                    <p>You have not submitted any assignments yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Student Assignment Submission & Tracking System
+        <br><br>
+        Student Portal | Learn • Submit • Track
+    </div>
+
+</div>
+
+</body>
+</html>

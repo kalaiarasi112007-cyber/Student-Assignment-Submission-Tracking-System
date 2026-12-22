@@ -1,0 +1,348 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .dashboard {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            color: #2563eb;
+            font-size: 30px;
+            margin-top: 12px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            min-width: 0;
+        }
+
+        .chart-card canvas {
+            max-height: 300px;
+        }
+
+        .admin-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .admin-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .danger-btn {
+            background: #dc2626;
+        }
+
+        .section-heading {
+            margin: 30px 0 15px;
+            color: #1e3a8a;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ request.user.full_name }}</p>
+        <p>Student Assignment Submission & Tracking System</p>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notification">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- SYSTEM OVERVIEW -->
+    <h2 class="section-heading">System Overview</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Faculty</h3>
+            <h2>{{ total_faculty }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Assignments</h3>
+            <h2>{{ total_assignments }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Submissions</h3>
+            <h2>{{ total_submissions }}</h2>
+        </div>
+
+    </div>
+
+    <!-- SYSTEM ANALYTICS -->
+    <h2 class="section-heading">System Analytics</h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>System Overview Chart</h3>
+            <canvas id="overviewChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Submission Status</h3>
+            <canvas id="submissionChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- USER MANAGEMENT -->
+    <h2 class="section-heading">User Management</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Manage Users</h3>
+            <p>View students and faculty members and manage their account status.</p>
+            <a href="{% url 'admin_user_management' %}" class="admin-btn">
+                Manage Users
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Django Admin Panel</h3>
+            <p>Access the Django administration panel.</p>
+            <a href="/admin/" class="admin-btn">
+                Open Admin Panel
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Student Details</h3>
+            <p>View all registered student details.</p>
+            <a href="{% url 'admin_student_details' %}" class="admin-btn">
+                View Students
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Faculty Details</h3>
+            <p>View all registered faculty details.</p>
+            <a href="{% url 'admin_faculty_details' %}" class="admin-btn">
+                View Faculty
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ASSIGNMENT MANAGEMENT -->
+    <h2 class="section-heading">Assignment Management</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Manage Assignments</h3>
+            <p>View all assignments created by faculty members.</p>
+            <a href="{% url 'admin_assignment_management' %}" class="admin-btn">
+                Manage Assignments
+            </a>
+        </div>
+
+    </div>
+
+    <!-- REPORTS -->
+    <h2 class="section-heading">Reports & Analytics</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Student Assignment History</h3>
+            <p>View assignment submission history of individual students.</p>
+            <a href="{% url 'admin_student_details' %}" class="admin-btn">
+                Student History
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Faculty Performance</h3>
+            <p>Analyze faculty assignments, submissions and evaluation performance.</p>
+            <a href="{% url 'admin_faculty_performance' %}" class="admin-btn">
+                Faculty Performance
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Student Performance Report</h3>
+            <p>View student marks and submission performance.</p>
+            <a href="{% url 'student_performance_report' %}" class="admin-btn">
+                Student Report
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Assignment Analytics</h3>
+            <p>View assignment-wise submission and evaluation statistics.</p>
+            <a href="{% url 'assignment_performance_report' %}" class="admin-btn">
+                Assignment Analytics
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Excel Report Download</h3>
+            <p>Download all student assignment submission details in Excel format.</p>
+            <a href="{% url 'admin_export_excel' %}" class="admin-btn">
+                Download Excel
+            </a>
+        </div>
+
+    </div>
+
+    <!-- LOGOUT -->
+    <a href="{% url 'logout' %}" class="logout">
+        Logout
+    </a>
+
+</div>
+
+<!-- CHART SCRIPT -->
+<script>
+    const overviewCanvas = document.getElementById('overviewChart');
+
+    new Chart(overviewCanvas, {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Students',
+                'Faculty',
+                'Assignments',
+                'Submissions'
+            ],
+
+            datasets: [{
+                label: 'Total Count',
+
+                data: [
+                    {{ total_students|default:0 }},
+                    {{ total_faculty|default:0 }},
+                    {{ total_assignments|default:0 }},
+                    {{ total_submissions|default:0 }}
+                ],
+
+                backgroundColor: [
+                    '#2563eb',
+                    '#16a34a',
+                    '#f59e0b',
+                    '#8b5cf6'
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    const submissionCanvas = document.getElementById('submissionChart');
+
+    new Chart(submissionCanvas, {
+        type: 'doughnut',
+
+        data: {
+            labels: [
+                'Evaluated',
+                'Pending'
+            ],
+
+            datasets: [{
+                data: [
+                    {{ evaluated_submissions|default:0 }},
+                    {{ pending_submissions|default:0 }}
+                ],
+
+                backgroundColor: [
+                    '#16a34a',
+                    '#f59e0b'
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+</script>
+
+</body>
+</html>

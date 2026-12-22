@@ -1,0 +1,51 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Edit My Profile</h1>
+        <p>Update your personal information</p>
+    </div>
+
+    <div class="card">
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        {% if request.user.role == 'STUDENT' %}
+            <a class="btn" href="{% url 'student_dashboard' %}">
+                Back to Dashboard
+            </a>
+        {% else %}
+            <a class="btn" href="{% url 'faculty_dashboard' %}">
+                Back to Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

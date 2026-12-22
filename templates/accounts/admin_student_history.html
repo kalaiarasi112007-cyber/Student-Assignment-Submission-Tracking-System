@@ -1,0 +1,93 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assignment History</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Student Assignment History</h1>
+        <p>{{ student.full_name }}</p>
+        <p>{{ student.email }}</p>
+    </div>
+
+    <h2 class="section-title">
+        Total Submissions: {{ submissions|length }}
+    </h2>
+
+    {% for submission in submissions %}
+
+        <div class="card">
+
+            <h3>{{ submission.assignment.title }}</h3>
+
+            <p>
+                <strong>Faculty:</strong>
+                {{ submission.assignment.faculty.full_name }}
+            </p>
+
+            <p>
+                <strong>Submitted Date:</strong>
+                {{ submission.submitted_at }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ submission.status }}
+            </p>
+
+            <p>
+                <strong>Marks:</strong>
+
+                {% if submission.marks != None %}
+                    {{ submission.marks }}/100
+                {% else %}
+                    Not Evaluated
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Faculty Feedback:</strong>
+                {{ submission.feedback|default:"No feedback yet" }}
+            </p>
+
+            {% if submission.submitted_file %}
+                <a href="{{ submission.submitted_file.url }}"
+                   target="_blank" class="btn">
+                    View Submitted File
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">
+                This student has not submitted any assignments yet.
+            </p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'admin_student_details' %}" class="btn">
+        Back to Students
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

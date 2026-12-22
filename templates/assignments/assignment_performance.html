@@ -1,0 +1,77 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Performance</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Assignment Performance Analytics</h1>
+        <p>Assignment-wise performance report</p>
+    </div>
+
+    <h2 class="section-title">Performance Reports</h2>
+
+    {% for report in reports %}
+
+        <div class="card">
+
+            <h3>{{ report.title }}</h3>
+
+            <p><strong>Total Submissions:</strong> {{ report.total }}</p>
+
+            <p><strong>Evaluated:</strong> {{ report.evaluated }}</p>
+
+            <p><strong>Pending Evaluation:</strong> {{ report.pending }}</p>
+
+            <p>
+                <strong>Average Marks:</strong>
+                {% if report.average != None %}
+                    {{ report.average|floatformat:2 }}/100
+                {% else %}
+                    Not Evaluated
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Highest Marks:</strong>
+                {{ report.highest|default:"-" }}
+            </p>
+
+            <p>
+                <strong>Lowest Marks:</strong>
+                {{ report.lowest|default:"-" }}
+            </p>
+
+            <p>
+                <strong>Pass Percentage:</strong>
+                {{ report.pass_percentage }}%
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">No assignments available.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'faculty_dashboard' %}" class="btn">
+        Back to Faculty Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Report</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Student Performance Report</h1>
+        <p>View student assignment performance</p>
+    </div>
+
+    <h2 class="section-title">Student-wise Performance</h2>
+
+    {% for student in student_reports %}
+
+        <div class="card">
+
+            <h3>{{ student.student__full_name }}</h3>
+
+            <p>
+                <strong>Email:</strong>
+                {{ student.student__email }}
+            </p>
+
+            <p>
+                <strong>Total Submissions:</strong>
+                {{ student.total_submissions }}
+            </p>
+
+            <p>
+                <strong>Evaluated Assignments:</strong>
+                {{ student.evaluated_count }}
+            </p>
+
+            <p>
+                <strong>Average Marks:</strong>
+
+                {% if student.average_marks != None %}
+                    {{ student.average_marks|floatformat:2 }}/100
+                {% else %}
+                    Not Evaluated
+                {% endif %}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">No student submissions available.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'faculty_dashboard' %}" class="btn">
+        Back to Faculty Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

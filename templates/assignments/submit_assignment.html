@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Submit Assignment</title>
+</head>
+<body>
+
+    <h1>Submit Assignment</h1>
+
+    <h2>{{ assignment.title }}</h2>
+
+    <p>{{ assignment.description }}</p>
+
+    <p>Deadline: {{ assignment.deadline }}</p>
+
+    <hr>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Upload Assignment
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'student_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>
+

@@ -1,0 +1,84 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Faculty Details</h1>
+        <p>Manage and view all registered faculty members</p>
+    </div>
+
+    <h2 class="section-title">
+        Total Faculty: {{ faculties|length }}
+    </h2>
+
+    <div class="card">
+        <form method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search faculty name or email..."
+                value="{{ search_query }}"
+            >
+            <button type="submit" class="btn">Search</button>
+            <a href="{% url 'admin_faculty_details' %}" class="btn">Clear</a>
+        </form>
+    </div>
+
+    {% for faculty in faculties %}
+
+        <div class="card">
+
+            <h3>{{ faculty.full_name }}</h3>
+
+            <p><strong>Email:</strong> {{ faculty.email }}</p>
+
+            <p><strong>Role:</strong> Faculty</p>
+
+            <p>
+                <strong>Account Status:</strong>
+
+                {% if faculty.is_active %}
+                    <span style="color:green;">Active</span>
+                {% else %}
+                    <span style="color:red;">Inactive</span>
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Last Login:</strong>
+                {{ faculty.last_login|default:"Not logged in" }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">No faculty members found.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'admin_user_management' %}" class="btn">
+        Back to User Management
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

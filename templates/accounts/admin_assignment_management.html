@@ -1,0 +1,110 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Assignment Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Assignment Management</h1>
+        <p>Manage all faculty assignments</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notification">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="section-title">
+        All Assignments ({{ assignments|length }})
+    </h2>
+
+    <!-- Search -->
+    <div class="card">
+        <form method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search assignment or faculty..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit" class="btn">Search</button>
+
+            <a href="{% url 'admin_assignment_management' %}" class="btn">
+                Clear
+            </a>
+        </form>
+    </div>
+
+    <!-- Assignment List -->
+    {% for assignment in assignments %}
+
+        <div class="card">
+
+            <h3>{{ assignment.title }}</h3>
+
+            <p>{{ assignment.description }}</p>
+
+            <p>
+                <strong>Faculty:</strong>
+                {{ assignment.faculty.full_name }}
+            </p>
+
+            <p>
+                <strong>Faculty Email:</strong>
+                {{ assignment.faculty.email }}
+            </p>
+
+            <p>
+                <strong>Deadline:</strong>
+                {{ assignment.deadline }}
+            </p>
+
+            <p>
+                <strong>Created:</strong>
+                {{ assignment.created_at }}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'admin_delete_assignment' assignment.id %}"
+                  onsubmit="return confirm('Delete this assignment and its related submissions?');">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn"
+                        style="background:#dc2626;border:none;cursor:pointer;">
+                    Delete Assignment
+                </button>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <div class="card">
+            <p class="empty">No assignments found.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

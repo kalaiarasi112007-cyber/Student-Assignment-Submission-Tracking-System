@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Performance</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Faculty Performance Report</h1>
+        <p>Admin - Faculty Analytics</p>
+    </div>
+
+    <h2 class="section-title">Faculty Performance Details</h2>
+
+    {% for report in faculty_reports %}
+
+    <div class="card">
+
+        <h3>{{ report.faculty.full_name }}</h3>
+
+        <p>Email: {{ report.faculty.email }}</p>
+
+        <p>Total Assignments: {{ report.total_assignments }}</p>
+
+        <p>Total Submissions: {{ report.total_submissions }}</p>
+
+        <p>Evaluated: {{ report.evaluated }}</p>
+
+        <p>Pending: {{ report.pending }}</p>
+
+        <p>Average Marks: {{ report.average_marks }}</p>
+
+    </div>
+
+    {% empty %}
+
+    <p class="empty">No Faculty Found.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

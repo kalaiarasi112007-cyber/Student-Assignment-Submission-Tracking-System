@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
+}
+
+.header {
+    background: linear-gradient(135deg, #1e40af, #6366f1);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #e0e7ff;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 25px 0 15px;
+    color: #1e3a8a;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.notification {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.new {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.status {
+    color: #7c3aed;
+    font-weight: bold;
+}
+
+.logout {
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.empty {
+    color: #64748b;
+    padding: 15px;
+}
+
+@media(max-width: 600px) {
+    .dashboard {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+}
+
+form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+form input,
+form textarea,
+form select {
+    display: block;
+    width: 100%;
+    margin-bottom: 40vepx;
+}
+
+form button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Login Form Design */
+
+form {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px auto;
+}
+
+form label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+form input {
+    display: block;
+    width: 100%;
+    height: 45px;
+    padding: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+form input:focus {
+    outline: none;
+    border: 2px solid #2563eb;
+}
+
+form button {
+    display: block;
+    width: 100%;
+    height: 45px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}

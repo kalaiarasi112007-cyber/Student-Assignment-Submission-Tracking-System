@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Faculty Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #172033;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            background: #5135f5;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .list-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .list-heading h2 {
+            font-size: 19px;
+        }
+
+        .count {
+            background: #f0edff;
+            color: #5135f5;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid #edf0f5;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .student-item strong {
+            display: block;
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .student-item span {
+            color: #8792a5;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #b45309 !important;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px !important;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #8792a5;
+            background: #f8f9fc;
+            border-radius: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .header, .list-card {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>{{ page_title }}</h1>
+
+        <p>{{ page_description }}</p>
+
+        <a href="{% url 'faculty_dashboard' %}" class="btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="list-card">
+
+        <div class="list-heading">
+            <h2>Student Details</h2>
+
+            <span class="count">
+                Total: {{ students|length }}
+            </span>
+        </div>
+
+        {% for student in students %}
+
+            <div class="student-item">
+
+                <div>
+                    <strong>{{ student.full_name }}</strong>
+                    <span>{{ student.email }}</span>
+                </div>
+
+                {% if request.GET.type == 'not_submitted' %}
+                    <span class="status">Not Submitted</span>
+                {% else %}
+                    <span class="count">Registered</span>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                No students found.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

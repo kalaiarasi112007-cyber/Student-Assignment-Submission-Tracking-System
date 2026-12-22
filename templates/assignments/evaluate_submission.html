@@ -1,0 +1,57 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evaluate Assignment</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Evaluate Student Assignment</h1>
+        <p>Review submission and provide marks</p>
+    </div>
+
+    <div class="card">
+
+        <h3>{{ submission.assignment.title }}</h3>
+
+        <p>Student: {{ submission.student.full_name }}</p>
+
+        <p>Email: {{ submission.student.email }}</p>
+
+        <a class="btn"
+           href="{{ submission.submitted_file.url }}"
+           target="_blank">
+            View Student File
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Marks & Feedback</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Save Evaluation
+            </button>
+        </form>
+
+        <a class="btn" href="{% url 'view_submissions' %}">
+            Back to Submissions
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

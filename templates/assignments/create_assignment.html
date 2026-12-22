@@ -1,0 +1,35 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Assignment</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Create New Assignment</h1>
+        <p>Publish an assignment for your students</p>
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Create Assignment</button>
+        </form>
+
+        <a class="btn" href="{% url 'faculty_dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,488 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Submission System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            background: #5135f5;
+            color: white;
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            margin: 0 auto 18px;
+        }
+
+        h1 {
+            color: #172033;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .role-tabs {
+            display: flex;
+            background: white;
+            padding: 5px;
+            border-radius: 18px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .role-tabs button {
+            width: 50%;
+            padding: 15px 8px;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 14px;
+        }
+
+        .role-tabs button.active {
+            background: #5135f5;
+            color: white;
+        }
+
+        .form-tabs {
+            display: flex;
+            background: #edf0f6;
+            padding: 5px;
+            border-radius: 14px;
+            width: 75%;
+            margin: 0 auto 30px;
+        }
+
+        .form-tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 11px;
+            background: transparent;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-tabs button.active {
+            background: white;
+            color: #172033;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 22px;
+            padding: 45px 40px;
+            text-align: left;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+        }
+
+        .card h2 {
+            font-size: 21px;
+            color: #172033;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: #344054;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d5d9e0;
+            border-radius: 14px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #5135f5;
+            box-shadow: 0 0 0 3px rgba(81,53,245,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 14px;
+            background: #5135f5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #4026d9;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .messages p {
+            background: #fff0f0;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: 15px;
+            color: #5135f5;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .register-section {
+            display: none;
+            text-align: center;
+        }
+
+        .register-section p {
+            color: #64748b;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .register-link {
+            display: block;
+            text-decoration: none;
+            background: #5135f5;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .register-link:hover {
+            background: #4026d9;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .role-tabs button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="logo">🏫</div>
+
+    <h1>Assignment Submission System</h1>
+
+    <p class="subtitle">
+        Institutional portal for faculty management & student assessment submissions
+    </p>
+
+    <!-- ROLE SELECTION -->
+
+    <div class="role-tabs">
+
+        <button
+            type="button"
+            id="facultyBtn"
+            onclick="selectRole('FACULTY')">
+            🏫 Faculty Login
+        </button>
+
+        <button
+            type="button"
+            id="studentBtn"
+            onclick="selectRole('STUDENT')">
+            🎓 Student Login
+        </button>
+
+    </div>
+
+    <!-- SIGN IN / REGISTER -->
+
+    <div class="form-tabs">
+
+        <button
+            type="button"
+            id="signInBtn"
+            class="active"
+            onclick="showSignIn()">
+            Sign In
+        </button>
+
+        <button
+            type="button"
+            id="registerBtn"
+            onclick="showRegister()">
+            Register
+        </button>
+
+    </div>
+
+    <!-- LOGIN CARD -->
+
+    <div class="card" id="loginSection">
+
+        <h2 id="loginTitle">Faculty Sign In</h2>
+
+        <p class="card-description" id="loginDescription">
+            Enter your faculty email and password to access the portal.
+        </p>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            <!-- Important: Role sent to Django backend -->
+            <input
+                type="hidden"
+                name="role"
+                id="selectedRoleInput"
+                value="FACULTY"
+            >
+
+            <label>EMAIL ADDRESS</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>PASSWORD</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <a
+                href="{% url 'password_reset' %}"
+                class="forgot-password">
+                Forgot Password?
+            </a>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="loginButton">
+                Sign In as Faculty →
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- REGISTER SECTION -->
+
+    <div class="card register-section" id="registerSection">
+
+        <h2 id="registerTitle">Create Faculty Account</h2>
+
+        <p id="registerDescription">
+            Register your faculty account to manage assignments.
+        </p>
+
+        <a
+            href="{% url 'register' %}?role=FACULTY"
+            class="register-link"
+            id="registerLink">
+            Continue to Registration →
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Restore previously selected role
+
+    let selectedRole =
+        sessionStorage.getItem("selectedRole") || "FACULTY";
+
+
+    // ROLE SELECTION
+
+    function selectRole(role) {
+
+        selectedRole = role;
+
+        sessionStorage.setItem("selectedRole", role);
+
+        // Send role to backend
+        document.getElementById("selectedRoleInput").value = role;
+
+        // Update registration URL
+        document.getElementById("registerLink").href =
+            "{% url 'register' %}?role=" + role;
+
+        document.getElementById("facultyBtn")
+            .classList.toggle("active", role === "FACULTY");
+
+        document.getElementById("studentBtn")
+            .classList.toggle("active", role === "STUDENT");
+
+
+        if (role === "FACULTY") {
+
+            document.getElementById("loginTitle").innerText =
+                "Faculty Sign In";
+
+            document.getElementById("loginDescription").innerText =
+                "Enter your faculty email and password to access the portal.";
+
+            document.getElementById("loginButton").innerText =
+                "Sign In as Faculty →";
+
+            document.getElementById("registerTitle").innerText =
+                "Create Faculty Account";
+
+            document.getElementById("registerDescription").innerText =
+                "Register your faculty account to manage assignments.";
+
+        }
+
+        else {
+
+            document.getElementById("loginTitle").innerText =
+                "Student Sign In";
+
+            document.getElementById("loginDescription").innerText =
+                "Enter your student email and password to access the portal.";
+
+            document.getElementById("loginButton").innerText =
+                "Sign In as Student →";
+
+            document.getElementById("registerTitle").innerText =
+                "Create Student Account";
+
+            document.getElementById("registerDescription").innerText =
+                "Register your student account to access assignments.";
+
+        }
+
+    }
+
+
+    // SHOW SIGN IN
+
+    function showSignIn() {
+
+        document.getElementById("loginSection").style.display = "block";
+
+        document.getElementById("registerSection").style.display = "none";
+
+        document.getElementById("signInBtn").classList.add("active");
+
+        document.getElementById("registerBtn").classList.remove("active");
+
+    }
+
+
+    // SHOW REGISTER
+
+    function showRegister() {
+
+        document.getElementById("loginSection").style.display = "none";
+
+        document.getElementById("registerSection").style.display = "block";
+
+        document.getElementById("registerBtn").classList.add("active");
+
+        document.getElementById("signInBtn").classList.remove("active");
+
+    }
+
+
+    // INITIALIZE SELECTED ROLE
+
+    selectRole(selectedRole);
+
+</script>
+
+</body>
+</html>

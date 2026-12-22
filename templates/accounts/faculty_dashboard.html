@@ -1,0 +1,842 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Dashboard | Assignment Portal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #172033;
+        }
+
+        .dashboard {
+            width: 94%;
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        /* Header */
+
+        .top-header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+
+        .header-left .tag {
+            color: #5135f5;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .header-left h1 {
+            font-size: 29px;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .header-left p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .profile-box {
+            background: #f1efff;
+            padding: 13px 18px;
+            border-radius: 13px;
+            text-align: right;
+        }
+
+        .profile-box h3 {
+            font-size: 15px;
+            color: #292044;
+        }
+
+        .profile-box p {
+            font-size: 12px;
+            color: #77718d;
+            margin-top: 4px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 11px;
+            background: #5135f5;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #4026d9;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #5135f5;
+            border: 1px solid #d9d4ff;
+        }
+
+        .btn-outline:hover {
+            background: #f1efff;
+            color: #4026d9;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* Messages */
+
+        .notification {
+            padding: 15px 20px;
+            background: #e9f9ef;
+            color: #167342;
+            border: 1px solid #b9ebcc;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Sections */
+
+        .section {
+            margin-top: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+            color: #172033;
+        }
+
+        .section-heading p {
+            color: #8792a5;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Quick Actions */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+
+        .action-info h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .action-info p {
+            color: #7b8798;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .action-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            border-radius: 15px;
+            background: #f0edff;
+            color: #5135f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        /* Performance Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 17px;
+            padding: 23px;
+            min-height: 155px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-top p {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        .stat-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0edff;
+            color: #5135f5;
+            font-size: 19px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-top: 20px;
+            color: #172033;
+        }
+
+        .stat-card small {
+            color: #94a0b1;
+            font-size: 12px;
+        }
+
+        /* Student Overview */
+
+        .student-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .student-stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 17px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+
+        .student-stat-card p {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .student-stat-card h2 {
+            font-size: 31px;
+            margin-top: 14px;
+        }
+
+        .student-stat-card small {
+            color: #94a0b1;
+            font-size: 12px;
+        }
+
+        .student-stat-card.total h2 {
+            color: #5135f5;
+        }
+
+        .student-stat-card.submitted h2 {
+            color: #159957;
+        }
+
+        .student-stat-card.not-submitted h2 {
+            color: #d97706;
+        }
+
+        /* Clickable Student Cards */
+
+        .student-stat-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .student-stat-link:hover {
+            transform: translateY(-4px);
+            border-color: #c4b5fd;
+            box-shadow: 0 6px 18px rgba(81, 53, 245, 0.10);
+        }
+
+        /* Reports */
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 17px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+
+        .report-icon {
+            width: 45px;
+            height: 45px;
+            background: #f0edff;
+            color: #5135f5;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 17px;
+        }
+
+        .report-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .report-card p {
+            color: #7b8798;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Assignment Cards */
+
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .assignment-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 17px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+
+        .assignment-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #292044;
+        }
+
+        .assignment-card .description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .assignment-detail {
+            padding: 12px;
+            background: #f8f9fc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .assignment-actions form {
+            margin: 0;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            padding: 45px 20px;
+            border-radius: 17px;
+            text-align: center;
+            color: #8792a5;
+        }
+
+        .empty-state h3 {
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 40px;
+            padding: 22px;
+            text-align: center;
+            color: #94a0b1;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+
+            .quick-actions,
+            .reports-grid,
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .student-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-left h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                width: 92%;
+            }
+
+            .top-header {
+                padding: 20px;
+            }
+
+            .action-card {
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <div class="top-header">
+
+        <div class="header-left">
+
+            <div class="tag">FACULTY PORTAL</div>
+
+            <h1>Welcome, {{ request.user.full_name }}</h1>
+
+            <p>
+                Manage assessments, evaluate submissions and track student performance.
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="profile-box">
+
+                <h3>{{ request.user.full_name }}</h3>
+
+                <p>{{ request.user.email }}</p>
+
+            </div>
+
+            <a href="{% url 'edit_profile' %}" class="btn btn-outline">
+                Edit Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="notification">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Access your frequently used faculty tools.</p>
+            </div>
+
+        </div>
+
+        <div class="quick-actions">
+
+            <div class="action-card">
+
+                <div class="action-info">
+
+                    <h3>Create Assignment</h3>
+
+                    <p>
+                        Create and publish new assignments for your students.
+                    </p>
+
+                    <a href="{% url 'create_assignment' %}" class="btn">
+                        + Create Assignment
+                    </a>
+
+                </div>
+
+                <div class="action-icon">📚</div>
+
+            </div>
+
+
+            <div class="action-card">
+
+                <div class="action-info">
+
+                    <h3>View Submissions</h3>
+
+                    <p>
+                        Review submitted assignments and evaluate student work.
+                    </p>
+
+                    <a href="{% url 'view_submissions' %}" class="btn btn-outline">
+                        View Submissions →
+                    </a>
+
+                </div>
+
+                <div class="action-icon">📄</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERFORMANCE SUMMARY -->
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Performance Overview</h2>
+                <p>Summary of your assignment and evaluation activities.</p>
+            </div>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Total Assignments</p>
+                    <div class="stat-icon">📚</div>
+                </div>
+
+                <h2>{{ total_assignments }}</h2>
+
+                <small>Created assignments</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Total Submissions</p>
+                    <div class="stat-icon">📄</div>
+                </div>
+
+                <h2>{{ total_submissions }}</h2>
+
+                <small>Student submissions</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Evaluated</p>
+                    <div class="stat-icon">✅</div>
+                </div>
+
+                <h2>{{ evaluated_submissions }}</h2>
+
+                <small>Completed evaluations</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Pending Evaluations</p>
+                    <div class="stat-icon">⏳</div>
+                </div>
+
+                <h2>{{ pending_submissions }}</h2>
+
+                <small>Awaiting evaluation</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Average Marks</p>
+                    <div class="stat-icon">📊</div>
+                </div>
+
+                <h2>
+                    {% if average_marks != None %}
+                        {{ average_marks|floatformat:2 }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </h2>
+
+                <small>Average evaluated marks</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT OVERVIEW -->
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Student Overview</h2>
+                <p>Track student registration and submission status.</p>
+            </div>
+
+        </div>
+
+        <div class="student-stats-grid">
+
+            <!-- TOTAL STUDENTS CLICK -->
+
+            <a href="{% url 'faculty_student_list' %}?type=all"
+               class="student-stat-card total student-stat-link">
+
+                <p>Total Active Students</p>
+
+                <h2>{{ total_students }}</h2>
+
+                <small>Click to view all registered students →</small>
+
+            </a>
+
+
+            <!-- SUBMITTED COUNT -->
+
+            <div class="student-stat-card submitted">
+
+                <p>Students Submitted</p>
+
+                <h2>{{ students_submitted_count }}</h2>
+
+                <small>Submitted at least one of your assignments</small>
+
+            </div>
+
+
+            <!-- NOT SUBMITTED CLICK -->
+
+            <a href="{% url 'faculty_student_list' %}?type=not_submitted"
+               class="student-stat-card not-submitted student-stat-link">
+
+                <p>Students Not Submitted</p>
+
+                <h2>{{ students_not_submitted_count }}</h2>
+
+                <small>Click to view students →</small>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- REPORTS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Monitor student progress and assignment performance.</p>
+            </div>
+
+        </div>
+
+        <div class="reports-grid">
+
+            <div class="report-card">
+
+                <div class="report-icon">👨‍🎓</div>
+
+                <h3>Student Performance Report</h3>
+
+                <p>
+                    View each student's submissions, evaluated assignments
+                    and average marks.
+                </p>
+
+                <a href="{% url 'student_performance_report' %}" class="btn">
+                    View Student Report →
+                </a>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <div class="report-icon">📈</div>
+
+                <h3>Assignment Analytics</h3>
+
+                <p>
+                    View highest marks, lowest marks, average marks
+                    and pass percentage for each assignment.
+                </p>
+
+                <a href="{% url 'assignment_performance_report' %}" class="btn">
+                    View Assignment Analytics →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Student Assignment Submission & Tracking System
+
+        <br><br>
+
+        Faculty Portal | Manage • Evaluate • Track
+
+    </div>
+
+</div>
+
+</body>
+</html>

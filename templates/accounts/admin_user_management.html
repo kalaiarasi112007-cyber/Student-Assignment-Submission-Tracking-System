@@ -1,0 +1,124 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Student & Faculty Management</h1>
+        <p>Manage all registered accounts</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notification">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Students -->
+    <h2 class="section-title">Students ({{ students|length }})</h2>
+
+    {% for student in students %}
+
+        <div class="card">
+
+            <h3>{{ student.full_name }}</h3>
+
+            <p><strong>Email:</strong> {{ student.email }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if student.is_active %}
+                    <span style="color:green;">Active</span>
+                {% else %}
+                    <span style="color:red;">Inactive</span>
+                {% endif %}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'toggle_user_status' student.id %}">
+                {% csrf_token %}
+
+                {% if student.is_active %}
+                    <button type="submit" class="btn"
+                            style="background:#dc2626;border:none;">
+                        Deactivate Account
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn"
+                            style="background:#16a34a;border:none;">
+                        Activate Account
+                    </button>
+                {% endif %}
+            </form>
+
+        </div>
+
+    {% empty %}
+        <p class="empty">No students registered.</p>
+    {% endfor %}
+
+
+    <!-- Faculty -->
+    <h2 class="section-title">Faculty ({{ faculties|length }})</h2>
+
+    {% for faculty in faculties %}
+
+        <div class="card">
+
+            <h3>{{ faculty.full_name }}</h3>
+
+            <p><strong>Email:</strong> {{ faculty.email }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if faculty.is_active %}
+                    <span style="color:green;">Active</span>
+                {% else %}
+                    <span style="color:red;">Inactive</span>
+                {% endif %}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'toggle_user_status' faculty.id %}">
+                {% csrf_token %}
+
+                {% if faculty.is_active %}
+                    <button type="submit" class="btn"
+                            style="background:#dc2626;border:none;">
+                        Deactivate Account
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn"
+                            style="background:#16a34a;border:none;">
+                        Activate Account
+                    </button>
+                {% endif %}
+            </form>
+
+        </div>
+
+    {% empty %}
+        <p class="empty">No faculty accounts available.</p>
+    {% endfor %}
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

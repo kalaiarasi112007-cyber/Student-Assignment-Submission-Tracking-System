@@ -1,0 +1,68 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Submissions</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Student Submissions</h1>
+        <p>Manage and evaluate student assignments</p>
+    </div>
+
+    <div class="card-container">
+
+        {% for submission in submissions %}
+
+        <div class="card">
+
+            <h3>{{ submission.assignment.title }}</h3>
+
+            <p>Student: {{ submission.student.full_name }}</p>
+
+            <p>Email: {{ submission.student.email }}</p>
+
+            <p>Submitted: {{ submission.submitted_at }}</p>
+
+            <p>Status: <span class="status">{{ submission.status }}</span></p>
+
+            <p>Marks: {{ submission.marks|default:"Not Evaluated" }}</p>
+
+            <p>Feedback: {{ submission.feedback|default:"No Feedback" }}</p>
+
+            <a class="btn"
+               href="{{ submission.submitted_file.url }}"
+               target="_blank">
+                View Uploaded File
+            </a>
+
+            <a class="btn"
+               href="{% url 'evaluate_submission' submission.id %}">
+                Give Marks & Feedback
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="card">
+            <p>No Student Submissions Yet.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="logout" href="{% url 'faculty_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
