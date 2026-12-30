@@ -25,8 +25,18 @@
             {% endfor %}
         {% endif %}
 
+        {% if form.errors %}
+            <div class="error-message">
+                <p>Please correct the following errors:</p>
+
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
         <form method="POST">
             {% csrf_token %}
+
+            <input type="hidden" name="role" value="{{ role }}">
 
             {{ form.as_p }}
 

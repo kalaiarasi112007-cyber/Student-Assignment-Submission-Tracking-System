@@ -9,6 +9,7 @@ from .forms import (
     FacultyRegistrationForm,
     ProfileForm
 )
+
 from .models import User
 
 
@@ -18,10 +19,12 @@ def register(request):
     role = request.GET.get('role') or request.POST.get('role')
 
     if role not in ['STUDENT', 'FACULTY']:
+
         messages.error(
             request,
             'Please select Student or Faculty registration.'
         )
+
         return redirect('login')
 
     FormClass = (
@@ -36,7 +39,7 @@ def register(request):
 
         if form.is_valid():
 
-            user = form.save()
+            form.save()
 
             messages.success(
                 request,
@@ -45,7 +48,15 @@ def register(request):
 
             return redirect('login')
 
+        else:
+
+            messages.error(
+                request,
+                'Registration failed. Please check the errors below.'
+            )
+
     else:
+
         form = FormClass()
 
     return render(
@@ -74,7 +85,10 @@ def user_login(request):
                 'Please enter your email and password.'
             )
 
-            return render(request, 'accounts/login.html')
+            return render(
+                request,
+                'accounts/login.html'
+            )
 
         if selected_role not in ['STUDENT', 'FACULTY']:
 
@@ -83,7 +97,10 @@ def user_login(request):
                 'Please select Student or Faculty login.'
             )
 
-            return render(request, 'accounts/login.html')
+            return render(
+                request,
+                'accounts/login.html'
+            )
 
         user = authenticate(
             request,
@@ -94,17 +111,23 @@ def user_login(request):
         if user is None:
 
             if User.objects.filter(email=email).exists():
+
                 messages.error(
                     request,
                     'Incorrect password. Please try again.'
                 )
+
             else:
+
                 messages.error(
                     request,
                     'No account found with this email address.'
                 )
 
-            return render(request, 'accounts/login.html')
+            return render(
+                request,
+                'accounts/login.html'
+            )
 
         if not user.is_active:
 
@@ -113,14 +136,19 @@ def user_login(request):
                 'Your account is inactive. Please contact the administrator.'
             )
 
-            return render(request, 'accounts/login.html')
+            return render(
+                request,
+                'accounts/login.html'
+            )
 
-        # Admin access - preserve existing admin login
+        # Admin Login
         if user.is_superuser:
+
             login(request, user)
+
             return redirect('admin_dashboard')
 
-        # Check selected role
+        # Role Check
         if user.role != selected_role:
 
             messages.error(
@@ -129,14 +157,19 @@ def user_login(request):
                 f'Please select the correct login option.'
             )
 
-            return render(request, 'accounts/login.html')
+            return render(
+                request,
+                'accounts/login.html'
+            )
 
         login(request, user)
 
         if user.role == 'FACULTY':
+
             return redirect('faculty_dashboard')
 
         elif user.role == 'STUDENT':
+
             return redirect('student_dashboard')
 
     return render(
@@ -189,5 +222,7 @@ def edit_profile(request):
     return render(
         request,
         'accounts/edit_profile.html',
-        {'form': form}
+        {
+            'form': form
+        }
     )
